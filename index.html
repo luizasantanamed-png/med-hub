@@ -1,1 +1,135 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#587565">
+<title>MED. HUB</title>
+<style>
+:root{--bg:#f4f5ef;--card:#fff;--primary:#587565;--dark:#29483d;--text:#29352f;--muted:#78847c;--line:#e5e9e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:800;color:var(--dark)}
+.logo span{color:var(--primary)}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-size:14px;background:var(--primary);color:white}
+.secondary{background:#e9eee7;color:var(--dark)}
+main{max-width:1000px;margin:auto;padding:22px 17px 100px}
+h1{font-size:26px;color:var(--dark)}
+h2{font-size:19px;color:var(--dark)}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(130deg,#e3ebe1,#f2eee4);padding:25px;border-radius:20px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:var(--text);min-height:115px}
+.module .emoji{font-size:25px;display:block;margin-bottom:12px}
+.module strong{display:block;font-size:14px}
+.module small{color:var(--muted);display:block;margin-top:6px}
+.panel{background:var(--card);padding:18px;border:1px solid var(--line);border-radius:17px;margin:15px 0}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 14px;font:inherit;background:white;color:var(--text)}
+textarea{min-height:120px}
+label{font-size:13px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px;z-index:10}
+nav button{background:transparent;color:var(--dark);padding:9px 8px;font-size:12px}
+.note{padding:14px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;background:#e9eee7;color:var(--dark);padding:5px 9px;border-radius:20px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:#f7e8e6;color:#9b4039}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.blue{--primary:#426c82;--dark:#294c60;--bg:#eff4f5}
+body.lavender{--primary:#82729a;--dark:#514365;--bg:#f4f0f7}
+body.rose{--primary:#ad7180;--dark:#704653;--bg:#f8f1f1}
+body.sand{--primary:#9b8461;--dark:#655238;--bg:#f5f0e7}
+body.night{--bg:#18221f;--card:#24312c;--text:#edf2ed;--dark:#d5e4d8;--muted:#b1bdb5;--line:#3b4a42;--primary:#789987}
+body.night input,body.night textarea,body.night select{background:#18221f;color:white}
+body.night header,body.night nav{background:#24312c}
+</style>
+</head>
+<body>
+<header><div class="logo">MED<span>.</span> HUB</div><button class="secondary" onclick="show('settings')">⚙️</button></header>
+<main id="app"></main>
+<nav>
+<button onclick="show('home')">⌂ Início</button>
+<button onclick="show('capture')">＋ Anotar</button>
+<button onclick="show('library')">▤ Fichas</button>
+<button onclick="show('settings')">⚙️ Perfil</button>
+</nav>
+<script>
+const app=document.getElementById('app');
+let notes=JSON.parse(localStorage.getItem('medhub_notes')||'[]');
+let user=localStorage.getItem('medhub_user')||'Doutora';
+let theme=localStorage.getItem('medhub_theme')||'';
+const modules=[
+['🩺','Anotar caso','Registre aprendizados do plantão'],
+['📚','Minhas fichas','Sua biblioteca de estudos'],
+['🚨','Urgência','Avaliação inicial'],
+['💊','Prescrições','Modelos para estudo'],
+['⛔','Contraindicações','Alertas e cuidados'],
+['🧮','Calculadoras','Escores clínicos'],
+['📝','Anamnese','Roteiros e organização'],
+['🧬','Farmacologia','Medicamentos e mecanismos'],
+['🔄','Passagem SBAR','Comunicação estruturada'],
+['🧪','Exames','Interpretação para estudo'],
+['🦠','Antibióticos','Classes e princípios'],
+['📌','Pendências','Assuntos para revisar']
+];
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){localStorage.setItem('medhub_notes',JSON.stringify(notes))}
+document.body.className=theme;
+function show(page){
+if(page==='home'){
+app.innerHTML=`<section class="hero"><span class="tag">SEU ESPAÇO DE APRENDIZAGEM</span><h1>Olá, ${safe(user)}! 👋</h1><p>Seu conhecimento se constrói um dia de cada vez. Organize, revise e evolua.</p><button onclick="show('capture')">＋ Nova anotação</button></section><h2>O que você precisa hoje?</h2><div class="grid">${modules.map((m,i)=>`<button class="module" onclick="modulePage(${i})"><span class="emoji">${m[0]}</span><strong>${m[1]}</strong><small>${m[2]}</small></button>`).join('')}</div><section class="panel"><h2>📌 Seu progresso</h2><p>Você tem <strong>${notes.length}</strong> anotação(ões).</p></section>`;
+}
+if(page==='capture'){
+app.innerHTML=`<h1>Anotar aprendizado</h1><p class="muted">Não inclua dados que identifiquem pacientes.</p><section class="panel"><label>Título</label><input id="ntitle" placeholder="Ex.: Dor torácica"><label>O que observei ou aprendi?</label><textarea id="nbody" placeholder="Registre seu aprendizado..."></textarea><label>O que preciso estudar?</label><textarea id="nquestions" placeholder="Dúvidas e temas para revisar..."></textarea><button onclick="saveNote()">Salvar anotação</button></section>`;
+}
+if(page==='library'){
+app.innerHTML=`<h1>Minhas fichas</h1><p class="muted">Seus registros neste dispositivo.</p><input id="search" placeholder="Buscar anotação..." oninput="renderNotes()"><section class="panel" id="noteslist"></section>`;
+renderNotes();
+}
+if(page==='settings'){
+app.innerHTML=`<h1>Personalização</h1><section class="panel"><label>Como quer ser chamada(o)?</label><input id="username" value="${safe(user)}"><label>Cor da interface</label><select id="theme"><option value="">Sálvia</option><option value="blue">Azul oceano</option><option value="lavender">Lavanda</option><option value="rose">Rosé</option><option value="sand">Areia</option><option value="night">Noturno</option></select><button onclick="saveSettings()">Salvar preferências</button></section><section class="panel"><h2>Sobre o MED. HUB</h2><p>Seu espaço de organização e aprendizagem médica.</p><p class="muted">Protótipo inicial: ainda não possui IA, pesquisa automática de diretrizes, login ou sincronização.</p></section>`;
+document.getElementById('theme').value=theme;
+}
+}
+function saveNote(){
+let title=document.getElementById('ntitle').value.trim();
+let body=document.getElementById('nbody').value.trim();
+let questions=document.getElementById('nquestions').value.trim();
+if(!title||!body){alert('Preencha o título e o aprendizado.');return}
+notes.unshift({id:Date.now(),title,body,questions,date:new Date().toLocaleDateString('pt-BR')});
+persist();alert('Anotação salva!');show('library');
+}
+function renderNotes(){
+let list=document.getElementById('noteslist');if(!list)return;
+let q=(document.getElementById('search')?.value||'').toLowerCase();
+let filtered=notes.filter(n=>(n.title+n.body+n.questions).toLowerCase().includes(q));
+list.innerHTML=filtered.length?filtered.map(n=>`<div class="note"><span class="tag">${safe(n.date)}</span><h3>${safe(n.title)}</h3><p>${safe(n.body).slice(0,180)}</p><div class="actions"><button class="secondary" onclick="viewNote(${n.id})">Abrir</button><button class="danger" onclick="deleteNote(${n.id})">Excluir</button></div></div>`).join(''):'<p class="muted">Nenhuma anotação encontrada.</p>';
+}
+function viewNote(id){
+let n=notes.find(x=>x.id===id);if(!n)return;
+app.innerHTML=`<button class="secondary" onclick="show('library')">← Voltar</button><section class="panel"><span class="tag">${safe(n.date)}</span><h1>${safe(n.title)}</h1><h3>O que aprendi</h3><p>${safe(n.body).replace(/\n/g,'<br>')}</p><h3>O que preciso estudar</h3><p>${safe(n.questions||'Nenhuma dúvida registrada.').replace(/\n/g,'<br>')}</p></section>`;
+}
+function deleteNote(id){
+if(!confirm('Deseja excluir esta anotação?'))return;
+notes=notes.filter(n=>n.id!==id);persist();renderNotes();
+}
+function saveSettings(){
+user=document.getElementById('username').value.trim()||'Doutora';
+theme=document.getElementById('theme').value;
+localStorage.setItem('medhub_user',user);
+localStorage.setItem('medhub_theme',theme);
+document.body.className=theme;show('home');
+}
+function modulePage(i){
+if(i===0){show('capture');return}
+if(i===1){show('library');return}
+let m=modules[i];
+app.innerHTML=`<button class="secondary" onclick="show('home')">← Início</button><section class="panel"><span style="font-size:34px">${m[0]}</span><h1>${m[1]}</h1><p>${m[2]}.</p><p>Esta área será desenvolvida nas próximas etapas do MED. HUB.</p><p class="muted">Consulte fontes oficiais e diretrizes atualizadas. Este protótipo não deve ser usado para decisões clínicas ou prescrições reais.</p></section>`;
+}
+show('home');
+</script>
+</body>
+</html>
+
