@@ -4,62 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#587565">
-<title>MED. HUB</title>
+<meta name="theme-color" content="#173D3A">
+<title>MED Z — A medicina de uma nova geração</title>
 <style>
-:root{--bg:#f4f5ef;--card:#fff;--primary:#587565;--dark:#29483d;--text:#29352f;--muted:#78847c;--line:#e5e9e2}
+:root{
+--bg:#F4F1E9;--card:#FFFFFF;--primary:#24594E;
+--dark:#173D3A;--text:#263B35;--muted:#78877F;
+--line:#E4E9E2;--soft:#E9F0E9;--accent:#A8C7B5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:var(--card);padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:800;color:var(--dark)}
-.logo span{color:var(--primary)}
-button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-size:14px;background:var(--primary);color:white}
-.secondary{background:#e9eee7;color:var(--dark)}
-main{max-width:1000px;margin:auto;padding:22px 17px 100px}
-h1{font-size:26px;color:var(--dark)}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Arial,sans-serif;
+transition:background .2s,color .2s;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+background:var(--dark);color:white;padding:17px 20px;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:5;
+}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:10px}
+.header-sub{font-size:10px;color:#C7D8CE;letter-spacing:1.5px}
+.icon-btn{
+background:#ffffff18;color:white;border:1px solid #ffffff30;
+border-radius:12px;padding:10px 13px;
+}
+main{max-width:1050px;margin:auto;padding:23px 17px 105px}
+h1{font-size:27px;color:var(--dark);margin:12px 0}
 h2{font-size:19px;color:var(--dark)}
-p{line-height:1.5}
+h3{font-size:16px}
+p{line-height:1.55}
 .muted{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(130deg,#e3ebe1,#f2eee4);padding:25px;border-radius:20px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.module{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:var(--text);min-height:115px}
-.module .emoji{font-size:25px;display:block;margin-bottom:12px}
+.hero{
+background:linear-gradient(135deg,#173D3A,#285D50);
+color:white;padding:26px 23px;border-radius:23px;
+margin-bottom:25px;position:relative;overflow:hidden;
+}
+.hero h1{color:white;font-size:29px}
+.hero p{color:#D6E5DC}
+.eyebrow{
+font-size:10px;letter-spacing:2px;color:#B8D7C6;
+font-weight:bold;
+}
+.hero-decoration{
+position:absolute;right:-25px;top:-45px;
+font-size:170px;color:#ffffff0b;font-weight:bold;
+}
+.primary-btn{
+background:var(--primary);color:white;border:0;
+border-radius:12px;padding:13px 17px;font-weight:650;
+}
+.hero .primary-btn{background:var(--accent);color:#173D3A}
+.secondary{
+background:var(--soft);color:var(--dark);
+border:0;border-radius:11px;padding:11px 14px;
+}
+.danger{background:#F9E8E5;color:#A3473D}
+.grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.module{
+background:var(--card);border:1px solid var(--line);
+border-radius:17px;padding:17px;text-align:left;
+color:var(--text);min-height:125px;
+transition:transform .15s,border .15s;
+}
+.module:active{transform:scale(.98)}
+.module .emoji{font-size:25px;display:block;margin-bottom:13px}
 .module strong{display:block;font-size:14px}
-.module small{color:var(--muted);display:block;margin-top:6px}
-.panel{background:var(--card);padding:18px;border:1px solid var(--line);border-radius:17px;margin:15px 0}
-input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 14px;font:inherit;background:white;color:var(--text)}
-textarea{min-height:120px}
-label{font-size:13px;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px;z-index:10}
-nav button{background:transparent;color:var(--dark);padding:9px 8px;font-size:12px}
-.note{padding:14px 0;border-bottom:1px solid var(--line)}
-.tag{display:inline-block;background:#e9eee7;color:var(--dark);padding:5px 9px;border-radius:20px;font-size:11px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.danger{background:#f7e8e6;color:#9b4039}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-body.blue{--primary:#426c82;--dark:#294c60;--bg:#eff4f5}
-body.lavender{--primary:#82729a;--dark:#514365;--bg:#f4f0f7}
-body.rose{--primary:#ad7180;--dark:#704653;--bg:#f8f1f1}
-body.sand{--primary:#9b8461;--dark:#655238;--bg:#f5f0e7}
-body.night{--bg:#18221f;--card:#24312c;--text:#edf2ed;--dark:#d5e4d8;--muted:#b1bdb5;--line:#3b4a42;--primary:#789987}
-body.night input,body.night textarea,body.night select{background:#18221f;color:white}
-body.night header,body.night nav{background:#24312c}
+.module small{display:block;color:var(--muted);margin-top:6px;line-height:1.4}
+.panel{
+background:var(--card);padding:19px;border:1px solid var(--line);
+border-radius:18px;margin:16px 0;
+}
+.section-head{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;margin:25px 0 12px;
+}
+.section-head h2{margin:0}
+input,textarea,select{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:11px;margin:7px 0 15px;
+background:var(--card);color:var(--text);
+}
+textarea{min-height:125px;resize:vertical}
+label{font-size:13px;font-weight:700;display:block}
+.tag{
+display:inline-block;background:var(--soft);color:var(--dark);
+padding:5px 10px;border-radius:20px;font-size:11px;
+}
+.note{padding:15px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{font-size:12px}
+.stats{
+display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.stat{
+background:var(--soft);padding:16px;border-radius:15px;
+}
+.stat strong{font-size:23px;color:var(--dark);display:block}
+.stat small{color:var(--muted)}
+nav{
+position:fixed;bottom:0;left:0;right:0;
+background:var(--card);border-top:1px solid var(--line);
+display:flex;justify-content:space-around;
+padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+z-index:10;
+}
+nav button{
+background:transparent;color:var(--muted);
+border:0;padding:8px 5px;font-size:11px;
+display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+nav button.active{color:var(--primary);font-weight:bold}
+nav .nav-icon{font-size:19px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.back{margin-bottom:15px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+body.blue{--primary:#426C82;--dark:#294C60;--bg:#EFF4F5;--soft:#E4EEF1;--accent:#B5D5DF}
+body.lavender{--primary:#82729A;--dark:#514365;--bg:#F4F0F7;--soft:#EBE5F1;--accent:#CFC2E0}
+body.rose{--primary:#AD7180;--dark:#704653;--bg:#F8F1F1;--soft:#F2E4E8;--accent:#E5C1CA}
+body.sand{--primary:#9B8461;--dark:#655238;--bg:#F5F0E7;--soft:#EEE6D8;--accent:#DCC9A8}
+body.night{
+--bg:#18221F;--card:#24312C;--text:#EDF2ED;
+--dark:#D5E4D8;--muted:#B1BDB5;--line:#3B4A42;
+--primary:#789987;--soft:#34483E;--accent:#A8C7B5;
+}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(3,1fr)}
+.hero{padding:35px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">MED<span>.</span> HUB</div><button class="secondary" onclick="show('settings')">⚙️</button></header>
+<header>
+  <div>
+    <div class="logo">MED <span>Z.</span></div>
+    <div class="header-sub">MEDICINE · TECHNOLOGY · KNOWLEDGE</div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" onclick="show('settings')" aria-label="Configurações">⚙</button>
+  </div>
+</header>
+
 <main id="app"></main>
+
 <nav>
-<button onclick="show('home')">⌂ Início</button>
-<button onclick="show('capture')">＋ Anotar</button>
-<button onclick="show('library')">▤ Fichas</button>
-<button onclick="show('settings')">⚙️ Perfil</button>
+  <button id="nav-home" onclick="show('home')"><span class="nav-icon">⌂</span>Início</button>
+  <button id="nav-capture" onclick="show('capture')"><span class="nav-icon">＋</span>Anotar</button>
+  <button id="nav-library" onclick="show('library')"><span class="nav-icon">▤</span>Biblioteca</button>
+  <button id="nav-settings" onclick="show('settings')"><span class="nav-icon">◉</span>Perfil</button>
 </nav>
+
 <script>
 const app=document.getElementById('app');
+
+/* Mantemos os identificadores antigos para preservar seus dados. */
 let notes=JSON.parse(localStorage.getItem('medhub_notes')||'[]');
 let user=localStorage.getItem('medhub_user')||'Doutora';
 let theme=localStorage.getItem('medhub_theme')||'';
+let editingId=null;
+
 const modules=[
 ['🩺','Anotar caso','Registre aprendizados do plantão'],
 ['📚','Minhas fichas','Sua biblioteca de estudos'],
@@ -74,62 +186,244 @@ const modules=[
 ['🦠','Antibióticos','Classes e princípios'],
 ['📌','Pendências','Assuntos para revisar']
 ];
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function persist(){localStorage.setItem('medhub_notes',JSON.stringify(notes))}
-document.body.className=theme;
+
+function safe(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function persist(){
+ localStorage.setItem('medhub_notes',JSON.stringify(notes));
+}
+function applyTheme(){
+ document.body.className=theme;
+}
+applyTheme();
+
+function updateNav(page){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ let el=document.getElementById('nav-'+page);
+ if(el)el.classList.add('active');
+}
+
 function show(page){
-if(page==='home'){
-app.innerHTML=`<section class="hero"><span class="tag">SEU ESPAÇO DE APRENDIZAGEM</span><h1>Olá, ${safe(user)}! 👋</h1><p>Seu conhecimento se constrói um dia de cada vez. Organize, revise e evolua.</p><button onclick="show('capture')">＋ Nova anotação</button></section><h2>O que você precisa hoje?</h2><div class="grid">${modules.map((m,i)=>`<button class="module" onclick="modulePage(${i})"><span class="emoji">${m[0]}</span><strong>${m[1]}</strong><small>${m[2]}</small></button>`).join('')}</div><section class="panel"><h2>📌 Seu progresso</h2><p>Você tem <strong>${notes.length}</strong> anotação(ões).</p></section>`;
+ updateNav(page);
+
+ if(page==='home'){
+ app.innerHTML=`
+ <section class="hero">
+  <div class="hero-decoration">Z</div>
+  <span class="eyebrow">A MEDICINA DE UMA NOVA GERAÇÃO</span>
+  <h1>Olá, ${safe(user)}! 👋</h1>
+  <p>Seu conhecimento evolui a cada dia.<br>Organize, aprenda e avance.</p>
+  <button class="primary-btn" onclick="show('capture')">＋ Nova anotação</button>
+ </section>
+ <div class="section-head"><h2>Seu espaço de aprendizagem</h2></div>
+ <div class="stats">
+  <div class="stat"><strong>${notes.length}</strong><small>Anotações salvas</small></div>
+  <div class="stat"><strong>12</strong><small>Áreas de estudo</small></div>
+  <div class="stat"><strong>∞</strong><small>Possibilidades de aprender</small></div>
+ </div>
+ <div class="section-head"><h2>Explore a MED Z</h2></div>
+ <div class="grid">
+ ${modules.map((m,i)=>`
+ <button class="module" onclick="modulePage(${i})">
+  <span class="emoji">${m[0]}</span>
+  <strong>${m[1]}</strong><small>${m[2]}</small>
+ </button>`).join('')}
+ </div>
+ <footer>MED Z · A medicina de uma nova geração.</footer>`;
+ }
+
+ if(page==='capture'){
+ editingId=null;
+ app.innerHTML=`
+ <button class="secondary back" onclick="show('home')">← Voltar</button>
+ <span class="tag">SEU CONHECIMENTO</span>
+ <h1>Nova anotação</h1>
+ <p class="muted">Registre aprendizados para consultar quando precisar.</p>
+ <section class="panel">
+  <label for="ntitle">Título</label>
+  <input id="ntitle" placeholder="Ex.: Dor torácica">
+  <label for="nbody">O que observei ou aprendi?</label>
+  <textarea id="nbody" placeholder="Registre seu aprendizado..."></textarea>
+  <label for="nquestions">O que preciso estudar?</label>
+  <textarea id="nquestions" placeholder="Dúvidas e temas para revisar..."></textarea>
+  <button class="primary-btn" onclick="saveNote()">Salvar anotação</button>
+ </section>
+ <p class="muted">Por segurança, não inclua nomes, documentos, fotos identificáveis ou outros dados de pacientes.</p>`;
+ }
+
+ if(page==='library'){
+ app.innerHTML=`
+ <span class="tag">SUA BIBLIOTECA PESSOAL</span>
+ <h1>Minhas fichas</h1>
+ <p class="muted">Seus registros de aprendizagem em um só lugar.</p>
+ <input id="search" placeholder="⌕ Buscar por título ou conteúdo..." oninput="renderNotes()">
+ <section class="panel" id="noteslist"></section>`;
+ renderNotes();
+ }
+
+ if(page==='settings'){
+ app.innerHTML=`
+ <span class="tag">SUA EXPERIÊNCIA</span>
+ <h1>Personalização</h1>
+ <section class="panel">
+  <h2>Como quer ser chamada(o)?</h2>
+  <label for="username">Seu nome ou apelido</label>
+  <input id="username" value="${safe(user)}">
+  <label for="theme">Cor da interface</label>
+  <select id="theme">
+   <option value="">Verde MED Z</option>
+   <option value="blue">Azul oceano</option>
+   <option value="lavender">Lavanda</option>
+   <option value="rose">Rosé</option>
+   <option value="sand">Areia</option>
+   <option value="night">Noturno</option>
+  </select>
+  <button class="primary-btn" onclick="saveSettings()">Salvar preferências</button>
+ </section>
+ <section class="panel">
+  <h2>Sobre a MED Z</h2>
+  <p>A medicina de uma nova geração.</p>
+  <p class="muted">Um espaço para organizar aprendizados e construir conhecimento médico.</p>
+  <p class="muted">Esta versão ainda não possui inteligência artificial integrada, pesquisa automática de diretrizes, login ou sincronização entre dispositivos.</p>
+ </section>
+ <section class="panel">
+  <h2>Privacidade e segurança</h2>
+  <p class="muted">Não registre informações que permitam identificar pacientes. Suas anotações ficam armazenadas neste navegador e dispositivo.</p>
+ </section>`;
+ document.getElementById('theme').value=theme;
+ }
 }
-if(page==='capture'){
-app.innerHTML=`<h1>Anotar aprendizado</h1><p class="muted">Não inclua dados que identifiquem pacientes.</p><section class="panel"><label>Título</label><input id="ntitle" placeholder="Ex.: Dor torácica"><label>O que observei ou aprendi?</label><textarea id="nbody" placeholder="Registre seu aprendizado..."></textarea><label>O que preciso estudar?</label><textarea id="nquestions" placeholder="Dúvidas e temas para revisar..."></textarea><button onclick="saveNote()">Salvar anotação</button></section>`;
-}
-if(page==='library'){
-app.innerHTML=`<h1>Minhas fichas</h1><p class="muted">Seus registros neste dispositivo.</p><input id="search" placeholder="Buscar anotação..." oninput="renderNotes()"><section class="panel" id="noteslist"></section>`;
-renderNotes();
-}
-if(page==='settings'){
-app.innerHTML=`<h1>Personalização</h1><section class="panel"><label>Como quer ser chamada(o)?</label><input id="username" value="${safe(user)}"><label>Cor da interface</label><select id="theme"><option value="">Sálvia</option><option value="blue">Azul oceano</option><option value="lavender">Lavanda</option><option value="rose">Rosé</option><option value="sand">Areia</option><option value="night">Noturno</option></select><button onclick="saveSettings()">Salvar preferências</button></section><section class="panel"><h2>Sobre o MED. HUB</h2><p>Seu espaço de organização e aprendizagem médica.</p><p class="muted">Protótipo inicial: ainda não possui IA, pesquisa automática de diretrizes, login ou sincronização.</p></section>`;
-document.getElementById('theme').value=theme;
-}
-}
+
 function saveNote(){
-let title=document.getElementById('ntitle').value.trim();
-let body=document.getElementById('nbody').value.trim();
-let questions=document.getElementById('nquestions').value.trim();
-if(!title||!body){alert('Preencha o título e o aprendizado.');return}
-notes.unshift({id:Date.now(),title,body,questions,date:new Date().toLocaleDateString('pt-BR')});
-persist();alert('Anotação salva!');show('library');
+ let title=document.getElementById('ntitle').value.trim();
+ let body=document.getElementById('nbody').value.trim();
+ let questions=document.getElementById('nquestions').value.trim();
+
+ if(!title||!body){
+  alert('Preencha o título e o aprendizado.');
+  return;
+ }
+
+ if(editingId!==null){
+  let n=notes.find(x=>x.id===editingId);
+  if(n){
+   n.title=title;
+   n.body=body;
+   n.questions=questions;
+  }
+  editingId=null;
+  persist();
+  alert('Anotação atualizada!');
+ }else{
+  notes.unshift({
+   id:Date.now(),title,body,questions,
+   date:new Date().toLocaleDateString('pt-BR')
+  });
+  persist();
+  alert('Anotação salva!');
+ }
+ show('library');
 }
+
 function renderNotes(){
-let list=document.getElementById('noteslist');if(!list)return;
-let q=(document.getElementById('search')?.value||'').toLowerCase();
-let filtered=notes.filter(n=>(n.title+n.body+n.questions).toLowerCase().includes(q));
-list.innerHTML=filtered.length?filtered.map(n=>`<div class="note"><span class="tag">${safe(n.date)}</span><h3>${safe(n.title)}</h3><p>${safe(n.body).slice(0,180)}</p><div class="actions"><button class="secondary" onclick="viewNote(${n.id})">Abrir</button><button class="danger" onclick="deleteNote(${n.id})">Excluir</button></div></div>`).join(''):'<p class="muted">Nenhuma anotação encontrada.</p>';
+ let list=document.getElementById('noteslist');
+ if(!list)return;
+
+ let q=(document.getElementById('search')?.value||'').toLowerCase();
+ let filtered=notes.filter(n=>
+  (n.title+n.body+(n.questions||'')).toLowerCase().includes(q)
+ );
+
+ list.innerHTML=filtered.length?filtered.map(n=>`
+ <div class="note">
+  <span class="tag">${safe(n.date)}</span>
+  <h3>${safe(n.title)}</h3>
+  <p class="muted">${safe(n.body).slice(0,160)}${n.body.length>160?'...':''}</p>
+  <div class="actions">
+   <button class="secondary" onclick="viewNote(${n.id})">Abrir</button>
+   <button class="secondary" onclick="editNote(${n.id})">Editar</button>
+   <button class="danger" onclick="deleteNote(${n.id})">Excluir</button>
+  </div>
+ </div>`).join(''):'<div class="empty">📚<p>Nenhuma anotação encontrada.</p><button class="primary-btn" onclick="show(\'capture\')">Criar anotação</button></div>';
 }
+
 function viewNote(id){
-let n=notes.find(x=>x.id===id);if(!n)return;
-app.innerHTML=`<button class="secondary" onclick="show('library')">← Voltar</button><section class="panel"><span class="tag">${safe(n.date)}</span><h1>${safe(n.title)}</h1><h3>O que aprendi</h3><p>${safe(n.body).replace(/\n/g,'<br>')}</p><h3>O que preciso estudar</h3><p>${safe(n.questions||'Nenhuma dúvida registrada.').replace(/\n/g,'<br>')}</p></section>`;
+ let n=notes.find(x=>x.id===id);
+ if(!n)return;
+ updateNav('library');
+ app.innerHTML=`
+ <button class="secondary back" onclick="show('library')">← Voltar à biblioteca</button>
+ <span class="tag">${safe(n.date)}</span>
+ <section class="panel">
+  <h1>${safe(n.title)}</h1>
+  <h3>O que aprendi</h3>
+  <p>${safe(n.body).replace(/\n/g,'<br>')}</p>
+  <h3>O que preciso estudar</h3>
+  <p>${safe(n.questions||'Nenhuma dúvida registrada.').replace(/\n/g,'<br>')}</p>
+  <div class="actions">
+   <button class="primary-btn" onclick="editNote(${n.id})">Editar anotação</button>
+   <button class="danger" onclick="deleteNote(${n.id})">Excluir</button>
+  </div>
+ </section>`;
 }
+
+function editNote(id){
+ let n=notes.find(x=>x.id===id);
+ if(!n)return;
+ editingId=id;
+ updateNav('capture');
+ app.innerHTML=`
+ <button class="secondary back" onclick="show('library')">← Voltar</button>
+ <span class="tag">EDITANDO ANOTAÇÃO</span>
+ <h1>Editar aprendizado</h1>
+ <section class="panel">
+  <label for="ntitle">Título</label>
+  <input id="ntitle" value="${safe(n.title)}">
+  <label for="nbody">O que observei ou aprendi?</label>
+  <textarea id="nbody">${safe(n.body)}</textarea>
+  <label for="nquestions">O que preciso estudar?</label>
+  <textarea id="nquestions">${safe(n.questions||'')}</textarea>
+  <button class="primary-btn" onclick="saveNote()">Salvar alterações</button>
+ </section>`;
+}
+
 function deleteNote(id){
-if(!confirm('Deseja excluir esta anotação?'))return;
-notes=notes.filter(n=>n.id!==id);persist();renderNotes();
+ if(!confirm('Deseja excluir esta anotação?'))return;
+ notes=notes.filter(n=>n.id!==id);
+ persist();
+ renderNotes();
 }
+
 function saveSettings(){
-user=document.getElementById('username').value.trim()||'Doutora';
-theme=document.getElementById('theme').value;
-localStorage.setItem('medhub_user',user);
-localStorage.setItem('medhub_theme',theme);
-document.body.className=theme;show('home');
+ user=document.getElementById('username').value.trim()||'Doutora';
+ theme=document.getElementById('theme').value;
+ localStorage.setItem('medhub_user',user);
+ localStorage.setItem('medhub_theme',theme);
+ applyTheme();
+ show('home');
 }
+
 function modulePage(i){
-if(i===0){show('capture');return}
-if(i===1){show('library');return}
-let m=modules[i];
-app.innerHTML=`<button class="secondary" onclick="show('home')">← Início</button><section class="panel"><span style="font-size:34px">${m[0]}</span><h1>${m[1]}</h1><p>${m[2]}.</p><p>Esta área será desenvolvida nas próximas etapas do MED. HUB.</p><p class="muted">Consulte fontes oficiais e diretrizes atualizadas. Este protótipo não deve ser usado para decisões clínicas ou prescrições reais.</p></section>`;
+ if(i===0){show('capture');return}
+ if(i===1){show('library');return}
+ let m=modules[i];
+ updateNav('home');
+ app.innerHTML=`
+ <button class="secondary back" onclick="show('home')">← Início</button>
+ <span class="tag">MED Z · ÁREA DE APRENDIZAGEM</span>
+ <section class="panel">
+  <span style="font-size:38px">${m[0]}</span>
+  <h1>${m[1]}</h1>
+  <p>${m[2]}.</p>
+  <p>Esta área será desenvolvida nas próximas etapas da MED Z.</p>
+  <p class="muted">Consulte fontes oficiais e diretrizes atualizadas. Este protótipo não deve ser usado para decisões clínicas ou prescrições reais.</p>
+ </section>`;
 }
+
 show('home');
 </script>
 </body>
 </html>
-
